@@ -1,0 +1,42 @@
+ESSENZA — EXPERIÊNCIA CONSOLE / PERFUMARIA
+
+O QUE MUDOU
+- A entrada agora mostra a logo ESSENZA em uma tela de abertura animada. Depois ela revela o menu principal.
+- A tela inicial usa uma seleção horizontal inspirada na navegação por tiles de consoles: o perfume focado aumenta e aparece em destaque; as setas do teclado, botões, mouse e toque navegam.
+- O fundo troca de atmosfera/cor conforme o perfume selecionado.
+- Foram incluídos produtos de outras casas: Dior, Carolina Herrera, Versace, Lancôme, Rabanne, Jean Paul Gaultier, Giorgio Armani e Burberry, além de O Boticário.
+- Cada perfume tem uma página própria, e há páginas de categoria e marca.
+- Imagens de catálogo são fotos de produtos encontradas em páginas de marcas e varejistas. O CSS usa mesclagem de fundo branco (mix-blend-mode:multiply) para misturar visualmente a foto no cenário claro. Isso não converte a foto em PNG transparente real; algumas imagens ainda podem mostrar sombra/reflexo ou pequenas áreas de fundo.
+
+ARQUIVOS PRINCIPAIS
+- index.html: tela de abertura e menu estilo console.
+- style.css: visual, mesclagem das fotos e animações.
+- data.js: catálogo (O Boticário + outras marcas).
+- config.js: link de checkout futuro.
+- app.js: pesquisa, sacola e redirecionamento.
+- home.js: seletor horizontal da página inicial.
+- seletor.html: página de exploração separada.
+- catalogo.html / femininos.html / masculinos.html / compartilhaveis.html / marcas.html: catálogos separados.
+- marca-*.html: página própria por marca.
+- produto-*.html: página própria por perfume.
+
+CONFIGURAR O CHECKOUT MAIS TARDE
+Abra config.js e preencha checkoutUrl com o endereço final, por exemplo:
+checkoutUrl: "https://seu-dominio.com/checkout"
+Enquanto estiver vazio, o botão avisará que o link ainda não foi configurado. Nenhum dado de cartão é coletado e nenhum pagamento é processado pelo protótipo.
+
+COMO EXECUTAR
+1. Extraia o ZIP inteiro.
+2. Mantenha todos os arquivos na mesma pasta.
+3. Abra index.html.
+4. A primeira tela apresenta a logo. Clique em ENTRAR ou aguarde a transição.
+
+IMAGENS E FONTES
+As fotografias continuam hospedadas nos domínios de origem e exigem internet. Alguns servidores podem bloquear uso externo ou alterar suas URLs. O arquivo FONTES-IMAGENS.txt lista as páginas de referência. Preços dos produtos externos aparecem como “Consultar”, pois não foram verificados para venda local; valores antigos de O Boticário permanecem como referência demonstrativa.
+
+PAINEL ADMINISTRATIVO
+Ainda não foi implementado, conforme combinado para uma etapa posterior.
+
+
+LOGIN E PAINEL
+Veja LEIA-ME-AUTH-VERCEL.txt e schema.sql para configurar autenticação, banco Neon, logs e primeiro administrador.

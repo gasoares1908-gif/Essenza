@@ -1,0 +1,63 @@
+ESSENZA — LOGIN, REGISTRO DE ATIVIDADE E ADMIN (VERCEL)
+
+O QUE FOI ADICIONADO
+- Login por usuário e senha.
+- Usuário: 3 a 10 caracteres (letras, números e underscore).
+- Senha: pelo menos 8 caracteres, com no mínimo uma letra e um número.
+- Cadastro com e-mail opcional; o checkout exige e-mail.
+- Primeiro administrador com usuário gb7, ativado por um código secreto guardado nas variáveis da Vercel.
+- Painel /admin.html para consultar eventos e pedidos.
+- Registro de criação de conta, login/logout, visualização de produto, adição/remoção de carrinho e criação de pedido.
+- Pedido é calculado no servidor a partir do catálogo, não pelo total enviado pelo navegador.
+- Checkout redireciona para CHECKOUT_URL quando configurado.
+
+IMPORTANTE SOBRE A PRIMEIRA CONTA ADMIN
+Não é seguro dar admin automaticamente para a primeira pessoa que visitar/logar no site público: qualquer visitante poderia chegar antes do dono e tomar o painel. Por isso, a primeira conta administrativa usa o usuário gb7 MAIS um código de configuração secreto configurado somente na Vercel. Esse código é de uso inicial; depois que existir um admin, a regra do banco bloqueia um segundo admin.
+A senha 'xaxa' não é aceita: ela é curta e não tem número. Escolha uma senha forte de pelo menos 8 caracteres, com letra e número. Não coloque senhas reais neste código nem em repositórios.
+
+BANCO DE DADOS
+1. Crie um projeto PostgreSQL no Neon (Neon é compatível com Vercel Functions).
+2. Copie a connection string do Neon.
+3. Abra o SQL Editor do Neon e execute o conteúdo de schema.sql.
+
+VARIÁVEIS NA VERCEL
+Em Vercel > Project > Settings > Environment Variables, configure:
+- DATABASE_URL: connection string do Neon.
+- AUTH_SECRET: string aleatória longa, no mínimo 32 caracteres.
+- ADMIN_SETUP_SECRET: outro segredo aleatório, longo e exclusivo, usado só para ativar o primeiro admin.
+- CHECKOUT_URL: deixe em branco por enquanto. Quando o provedor de pagamentos estiver pronto, coloque aqui o link hospedado de checkout.
+Depois de alterar variáveis, faça novo deploy. Variáveis da Vercel ficam no servidor; não coloque essas chaves em arquivos públicos.
+
+INSTALAÇÃO E DEPLOY
+1. Extraia o projeto completo.
+2. Abra a pasta no terminal.
+3. Execute npm install.
+4. Para desenvolvimento Vercel local, configure as variáveis em .env.local e execute npx vercel dev.
+5. Suba a pasta para um repositório Git e importe o repositório na Vercel, ou use a Vercel CLI.
+6. Confirme que a pasta api/ está na raiz do projeto, junto de index.html e package.json.
+
+PRIMEIRO ADMIN
+1. Abra login.html no site publicado.
+2. Vá em CRIAR CONTA.
+3. Cadastre o usuário gb7, uma senha forte que obedeça à regra e, no campo de configuração, use ADMIN_SETUP_SECRET.
+4. A conta receberá o papel admin e será encaminhada para admin.html.
+5. Usuários seguintes criam contas sem preencher o campo de configuração.
+
+REGISTROS E PRIVACIDADE
+O painel registra eventos de conta, login/logout, visualização de produto, ações da sacola e criação de pedidos. O e-mail informado no checkout é associado ao usuário e aparece no painel. Não foram incluídos rastreamento de teclado, captura oculta ou coleta de dados de cartão.
+
+PAGAMENTO — SEGURANÇA OBRIGATÓRIA
+Esta versão NÃO tem campos para número de cartão, validade ou CVV e NÃO envia esses dados para o servidor ou para logs. Esses dados devem ser digitados exclusivamente na página hospedada do provedor de pagamento (por exemplo, checkout hospedado/tokenizado). A ESSENZA registra somente itens do pedido, total calculado no servidor, e-mail, ID do pedido e status operacional. Para marcar pagamento como confirmado, a próxima integração precisa criar sessões/preferências no provedor e validar o webhook assinado do próprio provedor. Não marque pedido como pago só porque o navegador voltou para o site.
+CHECKOUT_URL é somente um redirecionamento provisório. Para cobrar valores diferentes por carrinho, a integração final precisa criar o checkout dinamicamente no gateway com o total validado no servidor.
+
+GOOGLE LOGIN
+O projeto está organizado para adicionar OAuth Google depois. Nesta etapa, o acesso é por usuário e senha; o e-mail digitado no checkout não é uma identidade Google verificada.
+
+LIMITAÇÕES AINDA PRESENTES
+- O checkout real ainda não é integrado a um gateway; CHECKOUT_URL é um destino hospedado configurável.
+- O status permanece pending_checkout até integrar um webhook real e verificado.
+- O projeto precisa de política de privacidade/termos e regras de retenção antes de uso comercial público.
+- Considere adicionar rate limiting e verificação de e-mail antes do lançamento.
+
+
+Cartão de demonstração no checkout: a área “VER CARTÃO DE DEMONSTRAÇÃO” fica recolhida e mostra apenas valores fixos desativados. Não recebe, valida, armazena ou transmite número de cartão, validade ou CVV. O checkout real deve ser feito no provedor de pagamento configurado.

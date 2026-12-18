@@ -1,0 +1,1 @@
+const input=document.getElementById('catalogSearch');input?.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('pt-BR');document.querySelectorAll('.product-card').forEach(c=>c.hidden=!c.textContent.toLocaleLowerCase('pt-BR').includes(q))});
